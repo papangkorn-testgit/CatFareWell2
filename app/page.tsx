@@ -807,8 +807,11 @@ export default function Home() {
           }} />
         </div>
 
-        {/* Input block */}
-        <div style={{ width:'100%', opacity:0, animation:'fadeUp 1.2s ease forwards 0.8s' }}>
+        {/* Input block — ซ่อนเมื่อกดส่งแล้ว */}
+        <div style={{
+          width:'100%', opacity:0, animation:'fadeUp 1.2s ease forwards 0.8s',
+          display: showAnim ? 'none' : 'block',
+        }}>
           <label style={{
             display:'block', fontSize:'0.72rem',
             color:'rgba(240,232,213,0.45)',
@@ -864,32 +867,32 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Cat canvas */}
+        {/* Cat canvas + Thank you — canvas อยู่ใน DOM ตลอด ref พร้อมเสมอ */}
         <div style={{
-          width:'100%', display:'flex', justifyContent:'center',
-          opacity: showAnim ? 1 : 0,
-          transition:'opacity 0.9s ease',
-          minHeight:300, alignItems:'center',
+          width:'100%', display:'flex',
+          flexDirection:'column', alignItems:'center', gap:'1.5rem',
+          visibility: showAnim ? 'visible' : 'hidden',
+          height: showAnim ? 'auto' : 0,
+          overflow: showAnim ? 'visible' : 'hidden',
+          animation: showAnim ? 'fadeUp 0.9s ease forwards' : 'none',
         }}>
           <canvas
             ref={catCanvasRef}
             width={360} height={320}
             style={{ width:'100%', maxWidth:360, height:'auto', borderRadius:16 }}
           />
-        </div>
-
-        {/* Thank you */}
-        <div style={{
-          textAlign:'center',
-          opacity: showThank ? 1 : 0,
-          transition:'opacity 1.2s ease',
-          fontFamily:"'Cormorant Garamond', serif",
-          fontStyle:'italic',
-          fontSize:'clamp(1rem, 3.2vw, 1.2rem)',
-          color:'#e8c878', lineHeight:2, padding:'0 1rem',
-        }}>
-          &ldquo;ขอบคุณที่รักหนู<br/>
-          หนูจะรักคุณจากดาวแมวเสมอ&nbsp;✦&rdquo;
+          <div style={{
+            textAlign:'center',
+            opacity: showThank ? 1 : 0,
+            transition:'opacity 1.2s ease',
+            fontFamily:"'Cormorant Garamond', serif",
+            fontStyle:'italic',
+            fontSize:'clamp(1rem, 3.2vw, 1.2rem)',
+            color:'#e8c878', lineHeight:2, padding:'0 1rem',
+          }}>
+            &ldquo;ขอบคุณที่รักหนู<br/>
+            หนูจะรักคุณจากดาวแมวเสมอ&nbsp;✦&rdquo;
+          </div>
         </div>
 
         {/* Footer stars */}
